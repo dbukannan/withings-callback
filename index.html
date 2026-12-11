@@ -1,0 +1,37 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Withings Callback</title>
+<style>
+  body { font-family: system-ui, sans-serif; padding: 24px; max-width: 480px; margin: auto; }
+  code { display: block; padding: 12px; background: #eee; word-break: break-all; border-radius: 8px; }
+  button { margin-top: 12px; padding: 10px 16px; font-size: 16px; }
+</style>
+</head>
+<body>
+<h2>Withings authorization</h2>
+<p id="msg">Waiting for authorization code...</p>
+<code id="code"></code>
+<button id="copy" style="display:none">Copy code</button>
+<script>
+  const p = new URLSearchParams(location.search);
+  const code = p.get("code");
+  const err = p.get("error");
+  const msg = document.getElementById("msg");
+  const box = document.getElementById("code");
+  const btn = document.getElementById("copy");
+  if (code) {
+    msg.textContent = "Copy this code into your local script. It expires in a few minutes.";
+    box.textContent = code;
+    btn.style.display = "inline-block";
+    btn.onclick = () => navigator.clipboard.writeText(code);
+  } else if (err) {
+    msg.textContent = "Authorization failed: " + err;
+  } else {
+    msg.textContent = "No code in the URL. This page is ready.";
+  }
+</script>
+</body>
+</html>
